@@ -1,0 +1,289 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6556e8">
+<title>STUDY PRO | Class 10</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f3ff;color:#24233b}
+header{background:linear-gradient(135deg,#5145d8,#a05bea);color:white;padding:25px 20px 30px;border-radius:0 0 28px 28px}
+header small{opacity:.85}
+header h1{font-size:29px;margin:10px 0 5px}
+header p{margin:5px 0}
+.container{padding:16px;max-width:750px;margin:auto}
+.card{background:white;padding:17px;border-radius:18px;margin:13px 0;box-shadow:0 4px 16px #28205c12}
+h2{font-size:19px;margin:3px 0 14px}
+h3{font-size:16px;margin:8px 0}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:-5px}
+.stat{background:#ffffff20;padding:13px;border-radius:14px}
+.stat b{font-size:24px;display:block}
+.progress{height:10px;background:#eae8f8;border-radius:20px;overflow:hidden;margin:10px 0}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,#6655e8,#b36bec);width:0%;transition:.3s}
+.subjects{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.subject{border:1px solid #eee;border-radius:14px;padding:13px}
+.subject .emoji{font-size:24px}
+.subject p{font-size:12px;color:#777;margin:5px 0}
+button{border:0;background:#6655e8;color:white;padding:11px 15px;border-radius:11px;font-weight:bold;cursor:pointer}
+button.secondary{background:#eeecff;color:#5145d8}
+button.danger{background:#ffe9ed;color:#d43b59}
+input,select{padding:12px;border:1px solid #dedbed;border-radius:10px;width:100%;font-size:14px;background:white;color:#24233b}
+.task{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #eee}
+.task input{width:19px;height:19px;accent-color:#6655e8}
+.task label{flex:1;font-size:14px}
+.done{text-decoration:line-through;color:#999}
+.exam{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #eee}
+.exam strong{font-size:14px}
+.exam small{color:#777}
+.chapter{display:flex;align-items:center;gap:10px;padding:9px 0}
+.chapter input{width:19px;height:19px;accent-color:#6655e8}
+.timer{text-align:center;padding:12px}
+#clock{font-size:52px;font-weight:bold;color:#6655e8;margin:15px}
+nav{display:flex;justify-content:space-around;gap:5px;background:white;padding:12px;position:sticky;bottom:0;box-shadow:0 -3px 15px #00000010}
+nav button{font-size:12px;padding:10px 9px}
+.section{scroll-margin-top:15px}
+.muted{color:#888;font-size:12px}
+.row{display:flex;gap:8px}
+.row>*{flex:1}
+footer{text-align:center;color:#999;padding:20px;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+<small>YOUR PERSONAL STUDY COMPANION</small>
+<h1>🚀 STUDY PRO</h1>
+<p>Class 10 • Pre-Board 2026</p>
+<div class="stats">
+<div class="stat"><b id="days">--</b><small>Days to first exam</small></div>
+<div class="stat"><b id="percent">0%</b><small>Overall progress</small></div>
+</div>
+</header>
+
+<main class="container">
+
+<section class="card section" id="dashboard">
+<h2>👋 Welcome, Student!</h2>
+<p id="today"></p>
+<h3>Overall study progress</h3>
+<div class="progress"><span id="overallBar"></span></div>
+<p class="muted" id="progressText">Start completing your tasks!</p>
+</section>
+
+<section class="card section" id="subjects">
+<h2>📚 My Six Subjects</h2>
+<div class="subjects" id="subjectGrid"></div>
+</section>
+
+<section class="card section" id="timetable">
+<h2>📅 First Preparatory Exam Timetable</h2>
+<div id="examList"></div>
+<p class="muted">Exam times are shown in Indian Standard Time.</p>
+</section>
+
+<section class="card section" id="tasks">
+<h2>✅ Daily Study Tasks</h2>
+<p class="muted">Add your tasks and tick them when completed.</p>
+<div class="row">
+<select id="taskSubject">
+<option>Mathematics</option><option>English</option>
+<option>Social Science</option><option>Kannada / Hindi</option>
+<option>Science</option><option>Artificial Intelligence</option>
+</select>
+</div>
+<div style="margin-top:9px" class="row">
+<input id="taskInput" placeholder="Enter a study task...">
+<button onclick="addTask()">Add</button>
+</div>
+<div id="taskList"></div>
+</section>
+
+<section class="card section" id="sst">
+<h2>🌍 SST – 16 Chapter Challenge</h2>
+<p class="muted">Complete all 16 chapters and track your progress.</p>
+<div class="progress"><span id="sstBar"></span></div>
+<p id="sstCount">0 / 16 completed</p>
+<div id="chapterList"></div>
+</section>
+
+<section class="card section" id="timer">
+<h2>⏱️ Focus Study Timer</h2>
+<div class="timer">
+<select id="duration">
+<option value="25">25 minutes – Pomodoro</option>
+<option value="45">45 minutes – Deep study</option>
+<option value="60">60 minutes – Long session</option>
+</select>
+<div id="clock">25:00</div>
+<button onclick="startTimer()" id="startBtn">Start</button>
+<button class="secondary" onclick="pauseTimer()">Pause</button>
+<button class="danger" onclick="resetTimer()">Reset</button>
+<p class="muted" id="timerStatus">Ready to focus?</p>
+</div>
+</section>
+
+<section class="card">
+<h2>💡 Your Study Motivation</h2>
+<h3 id="quote">Small steps every day lead to big results.</h3>
+<button class="secondary" onclick="newQuote()">New motivation</button>
+</section>
+
+<footer>STUDY PRO • Built for your success ❤️</footer>
+</main>
+
+<nav>
+<button onclick="go('dashboard')">🏠 Home</button>
+<button onclick="go('subjects')">📚 Subjects</button>
+<button onclick="go('tasks')">✅ Tasks</button>
+<button onclick="go('sst')">🌍 SST</button>
+<button onclick="go('timer')">⏱️ Timer</button>
+</nav>
+
+<script>
+const subjects=[
+{name:"Mathematics",icon:"📐",color:"#eeeaff"},
+{name:"English",icon:"📖",color:"#e6f3ff"},
+{name:"Social Science",icon:"🌍",color:"#fff1db"},
+{name:"Kannada / Hindi",icon:"📝",color:"#ffe8ef"},
+{name:"Science",icon:"🔬",color:"#e5f8ec"},
+{name:"Artificial Intelligence",icon:"🤖",color:"#f1e8ff"}
+];
+
+const exams=[
+["14 Dec 2026","Mathematics","9:30 AM – 12:30 PM"],
+["16 Dec 2026","English","9:30 AM – 12:30 PM"],
+["18 Dec 2026","Social Science","9:30 AM – 12:30 PM"],
+["19 Dec 2026","Kannada / Hindi","9:30 AM – 12:30 PM"],
+["21 Dec 2026","Science","9:30 AM – 12:30 PM"],
+["23 Dec 2026","Artificial Intelligence","9:00 AM – 11:00 AM"]
+];
+
+const saved=JSON.parse(localStorage.getItem("studyProData")||"{}");
+let tasks=saved.tasks||[];
+let chapters=saved.chapters||Array(16).fill(false);
+
+function save(){
+localStorage.setItem("studyProData",JSON.stringify({tasks,chapters}));
+updateProgress();
+}
+
+function renderSubjects(){
+document.getElementById("subjectGrid").innerHTML=subjects.map(s=>`
+<div class="subject" style="background:${s.color}">
+<div class="emoji">${s.icon}</div><h3>${s.name}</h3>
+<p>Class 10 • Pre-Board</p>
+</div>`).join("");
+}
+
+function renderExams(){
+document.getElementById("examList").innerHTML=exams.map(e=>`
+<div class="exam"><div><strong>${e[1]}</strong><br><small>${e[0]}</small></div>
+<strong>${e[2]}</strong></div>`).join("");
+}
+
+function renderTasks(){
+document.getElementById("taskList").innerHTML=tasks.map((t,i)=>`
+<div class="task">
+<input type="checkbox" ${t.done?"checked":""} onchange="toggleTask(${i})">
+<label class="${t.done?"done":""}">${t.text}<br><span class="muted">${t.subject}</span></label>
+<button class="danger" onclick="deleteTask(${i})">×</button>
+</div>`).join("")||'<p class="muted">No tasks yet. Add your first task!</p>';
+}
+
+function addTask(){
+let input=document.getElementById("taskInput");
+if(!input.value.trim())return;
+tasks.push({text:input.value.trim(),subject:document.getElementById("taskSubject").value,done:false});
+input.value="";
+save();renderTasks();
+}
+
+function toggleTask(i){tasks[i].done=!tasks[i].done;save();renderTasks();}
+function deleteTask(i){tasks.splice(i,1);save();renderTasks();}
+
+function renderChapters(){
+document.getElementById("chapterList").innerHTML=chapters.map((v,i)=>`
+<div class="chapter">
+<input type="checkbox" ${v?"checked":""} onchange="toggleChapter(${i})">
+<label>Chapter ${i+1}</label>
+<span class="muted">${v?"Completed":"Pending"}</span>
+</div>`).join("");
+updateProgress();
+}
+
+function toggleChapter(i){chapters[i]=!chapters[i];save();renderChapters();}
+
+function updateProgress(){
+let taskDone=tasks.filter(t=>t.done).length;
+let taskTotal=tasks.length;
+let chapterDone=chapters.filter(Boolean).length;
+let total=taskTotal+16;
+let completed=taskDone+chapterDone;
+let p=total?Math.round(completed/total*100):0;
+document.getElementById("percent").textContent=p+"%";
+document.getElementById("overallBar").style.width=p+"%";
+document.getElementById("progressText").textContent=
+`${completed} of ${total} study activities completed`;
+document.getElementById("sstBar").style.width=(chapterDone/16*100)+"%";
+document.getElementById("sstCount").textContent=chapterDone+" / 16 chapters completed";
+}
+
+function updateDate(){
+let now=new Date();
+document.getElementById("today").textContent=now.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+let target=new Date(2026,11,14);
+let days=Math.ceil((target-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/86400000);
+document.getElementById("days").textContent=Math.max(0,days);
+}
+
+function go(id){document.getElementById(id).scrollIntoView({behavior:"smooth"});}
+
+let remaining=25*60,interval=null;
+function showClock(){
+let m=Math.floor(remaining/60),s=remaining%60;
+document.getElementById("clock").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+}
+document.getElementById("duration").addEventListener("change",()=>{
+if(!interval){remaining=Number(document.getElementById("duration").value)*60;showClock();}
+});
+function startTimer(){
+if(interval)return;
+document.getElementById("timerStatus").textContent="🔥 Focus mode ON!";
+interval=setInterval(()=>{
+if(remaining>0){remaining--;showClock();}
+else{clearInterval(interval);interval=null;
+document.getElementById("timerStatus").textContent="🎉 Session completed! Take a break.";
+if("Notification" in window && Notification.permission==="granted")
+new Notification("STUDY PRO",{body:"Your study session is complete!"});
+}
+},1000);
+}
+function pauseTimer(){
+clearInterval(interval);interval=null;
+document.getElementById("timerStatus").textContent="Timer paused.";
+}
+function resetTimer(){
+pauseTimer();remaining=Number(document.getElementById("duration").value)*60;
+showClock();document.getElementById("timerStatus").textContent="Ready to focus?";
+}
+const quotes=[
+"Small steps every day lead to big results.",
+"Your future is created by what you do today.",
+"Don't stop until you're proud.",
+"Dream big. Study hard. Achieve more.",
+"Consistency is the key to success."
+];
+function newQuote(){document.getElementById("quote").textContent=quotes[Math.floor(Math.random()*quotes.length)];}
+
+renderSubjects();
+renderExams();
+renderTasks();
+renderChapters();
+updateDate();
+updateProgress();
+showClock();
+</script>
+</body>
+</html>
